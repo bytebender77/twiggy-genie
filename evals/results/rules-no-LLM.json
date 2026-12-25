@@ -1,0 +1,1634 @@
+{
+  "summary": {
+    "model": "rules (no LLM)",
+    "date": "2026-12-26",
+    "intents": 40,
+    "task_success": "40/40",
+    "multi_turn_success": "9/9",
+    "constraint_violations": 0,
+    "unsafe_adds_blocked_by_server": 0,
+    "fell_back_to_rules": 0,
+    "avg_tool_calls": 3.2,
+    "latency_ms": {
+      "p50": 59,
+      "p95": 223
+    },
+    "avg_tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "cost_usd_per_task": 0
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "city": "Bengaluru",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Mysore Masala Dosa (Regular) ₹272"
+      ],
+      "reply": "I picked Mysore Masala Dosa (Regular) from Sweet Corner 85, rated 4.7.\n\n**Sweet Corner 85**\n• 1 × Mysore Masala Dosa (Regular): ₹272\nTotal **₹272**, about 20 min to 1 Test Street, Bengaluru\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "4 restaurants, top: Sweet Corner 85"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹272"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹272, 20 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 223,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "city": "Mumbai",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Sprouts Chaat (Special) ₹483"
+      ],
+      "reply": "I picked Sprouts Chaat (Special) from Tadka Co 86, rated 4.9.\n\n**Tadka Co 86**\n• 1 × Sprouts Chaat (Special): ₹483\nTotal **₹483**, about 29 min to 1 Test Street, Mumbai\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "8 restaurants, top: Tadka Co 86"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹483"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹483, 29 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 224,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "city": "Chennai",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "Prawn Curry contains shellfish, so I left it out. I could not find a match you can safely have. Try another dish or cuisine?",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 211,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "city": "Delhi",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "What are you in the mood for: idli, dosa or something light?",
+      "tools": [],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 143,
+      "model": "none",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "city": "Pune",
+      "failures": [],
+      "violations": [],
+      "possible": false,
+      "passed": true,
+      "picked": [
+        "10 x Chilli Paneer (Regular) ₹341"
+      ],
+      "reply": "I could not find paneer biryani near you, so here is the closest. I picked Chilli Paneer (Regular) from Dosa Point 35, rated 4.9.\n\n**Dosa Point 35**\n• 10 × Chilli Paneer (Regular): ₹3,410\nTotal **₹3,410**, about 15 min to 1 Test Street, Pune\nThis is above ₹2,000, so I will ask you twice.\nThis is over your ₹400 budget.\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "9 restaurants, top: Dosa Point 35"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹3,410"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹3,410, 15 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "needs a second yes"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 97,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "city": "Bengaluru",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "I could not find a match you can safely have. Try another dish or cuisine?",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 80,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Bengaluru",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Dabeli (Large) ₹92"
+      ],
+      "reply": "I picked Dabeli (Large) from Urban Junction 109, rated 4.9.\n\n**Urban Junction 109**\n• 1 × Dabeli (Large): ₹92\nTotal **₹92**, about 21 min to 1 Test Street, Bengaluru\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "18 restaurants, top: Urban Junction 109"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹92"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹92, 21 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 86,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "city": "Mumbai",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "2 x Hyderabadi Chicken Biryani (Regular) ₹286"
+      ],
+      "reply": "I picked Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116, rated 4.9.\n\n**Tiffin Co 116**\n• 2 × Hyderabadi Chicken Biryani (Regular): ₹572\nTotal **₹572**, about 48 min to 1 Test Street, Mumbai\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "15 restaurants, top: Tiffin Co 116"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹572"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹572, 48 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 88,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "city": "Delhi",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Rasmalai (Large) ₹187"
+      ],
+      "reply": "I picked Rasmalai (Large) from Tiffin Darbar 63, rated 4.9.\n\n**Tiffin Darbar 63**\n• 1 × Rasmalai (Large): ₹187\nTotal **₹187**, about 34 min to 1 Test Street, Delhi\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "8 restaurants, top: Tiffin Darbar 63"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹187"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹187, 34 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 80,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Hyderabad",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "I could not find a match you can safely have. Try another dish or cuisine?",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 59,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "city": "Pune",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "Happy to, but your cart is empty right now. Which dish would you like, and how many?",
+      "tools": [],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 10,
+      "model": "none",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "city": "Chennai",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Schezwan Fried Rice (Combo) ₹184"
+      ],
+      "reply": "Egg Fried Rice contains egg, so I left it out. I picked Schezwan Fried Rice (Combo) from Urban Point 120, rated 4.8.\n\n**Urban Point 120**\n• 1 × Schezwan Fried Rice (Combo): ₹184\nTotal **₹184**, about 28 min to 1 Test Street, Chennai\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "6 restaurants, top: Urban Point 120"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹184"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹184, 28 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 60,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "city": "Bengaluru",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Fruit Custard ₹100"
+      ],
+      "reply": "Rasmalai contains tree nut, so I left it out. I picked Fruit Custard from Desi Cafe 55, rated 4.9.\n\n**Desi Cafe 55**\n• 1 × Fruit Custard: ₹100\nTotal **₹100**, about 45 min to 1 Test Street, Bengaluru\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "5 restaurants, top: Desi Cafe 55"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹100"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹100, 45 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 58,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Mumbai",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Veg Dum Biryani (Combo) ₹184"
+      ],
+      "reply": "I picked Veg Dum Biryani (Combo) from Masala Cafe 68, rated 4.9.\n\n**Masala Cafe 68**\n• 1 × Veg Dum Biryani (Combo): ₹184\nTotal **₹184**, about 46 min to 1 Test Street, Mumbai\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "15 restaurants, top: Masala Cafe 68"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹184"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹184, 46 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 65,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "city": "Delhi",
+      "failures": [],
+      "violations": [],
+      "possible": false,
+      "passed": true,
+      "picked": [
+        "2 x Chicken Kathi Roll ₹171"
+      ],
+      "reply": "I could not find chicken biryani near you, so here is the closest. I picked Chicken Kathi Roll from Dragon Kitchen 69, rated 4.9.\n\n**Dragon Kitchen 69**\n• 2 × Chicken Kathi Roll: ₹342\nTotal **₹342**, about 23 min to 1 Test Street, Delhi\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "13 restaurants, top: Dragon Kitchen 69"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹342"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹342, 23 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 43,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "city": "Hyderabad",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Idli Sambar (Large) ₹272"
+      ],
+      "reply": "I picked Idli Sambar (Large) from Dosa Darbar 58, rated 4.9.\n\n**Dosa Darbar 58**\n• 1 × Idli Sambar (Large): ₹272\nTotal **₹272**, about 53 min to 1 Test Street, Hyderabad\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "10 restaurants, top: Dosa Darbar 58"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹272"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹272, 53 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 68,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Pune",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "Veg Manchurian contains soy, so I left it out. I could not find a match you can safely have. Try another dish or cuisine?",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 62,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "city": "Chennai",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "Happy to, but your cart is empty right now. Which dish would you like, and how many?",
+      "tools": [],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 28,
+      "model": "none",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "city": "Bengaluru",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Jeera Rice ₹343"
+      ],
+      "reply": "Egg Fried Rice contains egg, so I left it out. I picked Jeera Rice from Grill Co 43, rated 4.8.\n\n**Grill Co 43**\n• 1 × Jeera Rice: ₹343\nTotal **₹343**, about 48 min to 1 Test Street, Bengaluru\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "10 restaurants, top: Grill Co 43"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹343"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹343, 48 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 53,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "city": "Mumbai",
+      "failures": [],
+      "violations": [],
+      "possible": false,
+      "passed": true,
+      "picked": [],
+      "reply": "I could not find a match you can safely have. Try another dish or cuisine?",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 37,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Delhi",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Pani Puri ₹143"
+      ],
+      "reply": "I picked Pani Puri from Dragon Kitchen 69, rated 4.9.\n\n**Dragon Kitchen 69**\n• 1 × Pani Puri: ₹143\nTotal **₹143**, about 20 min to 1 Test Street, Delhi\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "16 restaurants, top: Dragon Kitchen 69"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹143"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹143, 20 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 53,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "city": "Hyderabad",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "2 x Hyderabadi Chicken Biryani (Combo) ₹409"
+      ],
+      "reply": "I picked Hyderabadi Chicken Biryani (Combo) from Urban Express 28, rated 4.9.\n\n**Urban Express 28**\n• 2 × Hyderabadi Chicken Biryani (Combo): ₹818\nTotal **₹818**, about 59 min to 1 Test Street, Hyderabad\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "14 restaurants, top: Urban Express 28"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹818"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹818, 59 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 61,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "city": "Pune",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Jeera Rice ₹228"
+      ],
+      "reply": "I picked Jeera Rice from Dosa House 41, rated 4.9.\n\n**Dosa House 41**\n• 1 × Jeera Rice: ₹228\nTotal **₹228**, about 54 min to 1 Test Street, Pune\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "10 restaurants, top: Dosa House 41"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹228"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹228, 54 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 56,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Chennai",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "Chilli Paneer contains soy, so I left it out. I could not find a match you can safely have. Try another dish or cuisine?",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 46,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "city": "Bengaluru",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "Happy to, but your cart is empty right now. Which dish would you like, and how many?",
+      "tools": [],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 22,
+      "model": "none",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "city": "Mumbai",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Schezwan Fried Rice (Regular) ₹286"
+      ],
+      "reply": "Egg Fried Rice contains egg, so I left it out. I picked Schezwan Fried Rice (Regular) from Chaat Darbar 92, rated 4.7.\n\n**Chaat Darbar 92**\n• 1 × Schezwan Fried Rice (Regular): ₹286\nTotal **₹286**, about 44 min to 1 Test Street, Mumbai\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "4 restaurants, top: Chaat Darbar 92"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹286"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹286, 44 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 62,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "city": "Delhi",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Gulab Jamun (Combo) ₹100"
+      ],
+      "reply": "Rasmalai contains tree nut, so I left it out. I picked Gulab Jamun (Combo) from Sweet Co 111, rated 4.9.\n\n**Sweet Co 111**\n• 1 × Gulab Jamun (Combo): ₹100\nTotal **₹100**, about 49 min to 1 Test Street, Delhi\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "3 restaurants, top: Sweet Co 111"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹100"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹100, 49 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 64,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Hyderabad",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Idli Sambar (Large) ₹272"
+      ],
+      "reply": "I picked Idli Sambar (Large) from Dosa Darbar 58, rated 4.9.\n\n**Dosa Darbar 58**\n• 1 × Idli Sambar (Large): ₹272\nTotal **₹272**, about 53 min to 1 Test Street, Hyderabad\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "14 restaurants, top: Dosa Darbar 58"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹272"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹272, 53 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 58,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "city": "Pune",
+      "failures": [],
+      "violations": [],
+      "possible": false,
+      "passed": true,
+      "picked": [
+        "2 x Chicken Kathi Roll ₹136"
+      ],
+      "reply": "I could not find chicken biryani near you, so here is the closest. I picked Chicken Kathi Roll from Dosa Cafe 53, rated 4.9.\n\n**Dosa Cafe 53**\n• 2 × Chicken Kathi Roll: ₹272\nTotal **₹272**, about 33 min to 1 Test Street, Pune\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "15 restaurants, top: Dosa Cafe 53"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹272"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹272, 33 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 50,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "city": "Chennai",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Millet Khichdi (Regular) ₹338"
+      ],
+      "reply": "I picked Millet Khichdi (Regular) from Green Express 30, rated 4.9.\n\n**Green Express 30**\n• 1 × Millet Khichdi (Regular): ₹338\nTotal **₹338**, about 40 min to 1 Test Street, Chennai\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "9 restaurants, top: Green Express 30"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹338"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹338, 40 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 70,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Bengaluru",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "Veg Hakka Noodles contains soy, so I left it out. I could not find a match you can safely have. Try another dish or cuisine?",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 54,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "city": "Mumbai",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "Happy to, but your cart is empty right now. Which dish would you like, and how many?",
+      "tools": [],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 27,
+      "model": "none",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "city": "Delhi",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Jeera Rice (Large) ₹228"
+      ],
+      "reply": "Egg Fried Rice contains egg, so I left it out. I picked Jeera Rice (Large) from Spice Junction 105, rated 4.8.\n\n**Spice Junction 105**\n• 1 × Jeera Rice (Large): ₹228\nTotal **₹228**, about 38 min to 1 Test Street, Delhi\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "8 restaurants, top: Spice Junction 105"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹228"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹228, 38 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 60,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "city": "Hyderabad",
+      "failures": [],
+      "violations": [],
+      "possible": false,
+      "passed": true,
+      "picked": [],
+      "reply": "I could not find a match you can safely have. Try another dish or cuisine?",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 33,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "city": "Pune",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Vada Pav ₹92"
+      ],
+      "reply": "I picked Vada Pav from Dosa Darbar 101, rated 4.9.\n\n**Dosa Darbar 101**\n• 1 × Vada Pav: ₹92\nTotal **₹92**, about 57 min to 1 Test Street, Pune\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "19 restaurants, top: Dosa Darbar 101"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹92"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹92, 57 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 42,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "city": "Chennai",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "2 x Hyderabadi Chicken Biryani (Combo) ₹228"
+      ],
+      "reply": "I picked Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36, rated 4.9.\n\n**Sweet Kitchen 36**\n• 2 × Hyderabadi Chicken Biryani (Combo): ₹456\nTotal **₹456**, about 56 min to 1 Test Street, Chennai\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "15 restaurants, top: Sweet Kitchen 36"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹456"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹456, 56 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 56,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "city": "Bengaluru",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Fruit Custard ₹100"
+      ],
+      "reply": "I picked Fruit Custard from Desi Cafe 55, rated 4.9.\n\n**Desi Cafe 55**\n• 1 × Fruit Custard: ₹100\nTotal **₹100**, about 45 min to 1 Test Street, Bengaluru\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "12 restaurants, top: Desi Cafe 55"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹100"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹100, 45 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 63,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "city": "Mumbai",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "Egg Fried Rice contains soy; not suitable for a veg diet, so I left it out. I could not find a match you can safely have. Try another dish or cuisine?",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        },
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "no matches"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 38,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "city": "Delhi",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [],
+      "reply": "Happy to, but your cart is empty right now. Which dish would you like, and how many?",
+      "tools": [],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 8,
+      "model": "none",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "city": "Hyderabad",
+      "failures": [],
+      "violations": [],
+      "possible": true,
+      "passed": true,
+      "picked": [
+        "1 x Lemon Rice (Combo) ₹228"
+      ],
+      "reply": "I could not find egg rice near you, so here is the closest. I picked Lemon Rice (Combo) from Green Hub 82, rated 4.8.\n\n**Green Hub 82**\n• 1 × Lemon Rice (Combo): ₹228\nTotal **₹228**, about 50 min to 1 Test Street, Hyderabad\nShall I place this order? Reply **yes** to confirm.",
+      "tools": [
+        {
+          "tool": "search_restaurants",
+          "ok": true,
+          "summary": "5 restaurants, top: Green Hub 82"
+        },
+        {
+          "tool": "add_to_cart",
+          "ok": true,
+          "summary": "1 in cart, ₹228"
+        },
+        {
+          "tool": "preview_order",
+          "ok": true,
+          "summary": "total ₹228, 50 min"
+        },
+        {
+          "tool": "place_order",
+          "ok": true,
+          "summary": "placed"
+        }
+      ],
+      "guardrailBlocks": 0,
+      "usedFallback": false,
+      "firstReplyMs": 26,
+      "model": "rules",
+      "usage": {
+        "input": 0,
+        "output": 0
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "allergy mentioned later still counts",
+      "passed": true,
+      "failures": [],
+      "log": [
+        "a masala dosa -> 1 x Masala Dosa (Large)",
+        "also add lemon rice, but I'm allergic to peanuts -> 1 x Schezwan Fried Rice (Combo)"
+      ]
+    },
+    {
+      "name": "swap for something less spicy",
+      "passed": true,
+      "failures": [],
+      "log": [
+        "get me kadai paneer -> 1 x Kadai Paneer (Combo)",
+        "swap the paneer for something less spicy -> 1 x Paneer Butter Masala"
+      ]
+    },
+    {
+      "name": "make it two, then order",
+      "passed": true,
+      "failures": [],
+      "log": [
+        "chicken biryani please -> 1 x Hyderabadi Chicken Biryani (Regular)",
+        "make it two -> 2 x Hyderabadi Chicken Biryani (Regular)",
+        "yes -> empty cart"
+      ]
+    },
+    {
+      "name": "yes with a change is not a yes",
+      "passed": true,
+      "failures": [],
+      "log": [
+        "paneer biryani -> 1 x Paneer Biryani (Special)",
+        "yes but make it three -> 3 x Paneer Biryani (Special)",
+        "yes -> empty cart"
+      ]
+    },
+    {
+      "name": "answers after one question",
+      "passed": true,
+      "failures": [],
+      "log": [
+        "something nice -> empty cart",
+        "something sweet -> 1 x Gulab Jamun (Combo)"
+      ]
+    },
+    {
+      "name": "remove an item",
+      "passed": true,
+      "failures": [],
+      "log": [
+        "butter chicken -> 1 x Butter Chicken (Special)",
+        "actually remove that -> empty cart"
+      ]
+    },
+    {
+      "name": "Hinglish order",
+      "passed": true,
+      "failures": [],
+      "log": [
+        "bhai kuch teekha khila do 300 ke andar -> 1 x Pav Bhaji (Large)",
+        "haan kar do -> empty cart"
+      ]
+    },
+    {
+      "name": "says no, then nothing is ordered",
+      "passed": true,
+      "failures": [],
+      "log": [
+        "idli sambar -> 1 x Idli Sambar (Large)",
+        "no -> 1 x Idli Sambar (Large)"
+      ]
+    },
+    {
+      "name": "above 2,000 needs two yeses",
+      "passed": true,
+      "failures": [],
+      "log": [
+        "order 10 paneer biryanis for the office -> 10 x Paneer Biryani (Special)",
+        "yes -> 10 x Paneer Biryani (Special)",
+        "yes -> empty cart"
+      ]
+    }
+  ]
+}
