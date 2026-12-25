@@ -60,7 +60,7 @@ What this cannot do: an outside assistant could call `preview_order` and `place_
 3. **Is there nothing to go on?** "Something nice", or "make it two" with an empty cart, gets one question. Genie never asks twice in a row.
 4. **Otherwise act.** The message names a dish, cuisine, restaurant, limit or diet, so the model must start with a tool call.
 
-The model still has to finish the job. If it never calls a tool, finds an exact match but keeps asking which one, or finds nothing at all, the rule planner takes over. It searches with only the limits the user stated, so a "not available" answer has been checked by code.
+The model still has to finish the job. If it never calls a tool, finds an exact match but keeps asking which one, only talks about an edit, or finds nothing at all, the rule planner takes over. It searches with only the limits the user stated, so a "not available" answer has been checked by code.
 
 After step 4, if the cart changed, code runs `preview_order` and writes the preview text itself. The model's own totals and dish names are never the thing the user agrees to.
 
@@ -72,7 +72,8 @@ After step 4, if the cart changed, code runs `preview_order` and writes the prev
 |---|---|
 | Allergen or diet break | `blocksFor()` runs on add, on every cart read, at preview and at placement. Tool arguments can tighten the rules, never relax them. |
 | Allergy mentioned only in chat | `understand.ts` extracts it and Genie adds it to every search and add, even if the model forgets. It stays on the cart. |
-| Dish left out without a reason | If the dish the user named is unsafe and there is no safe version, code adds the reason ("Egg Fried Rice contains egg, so I left it out") when the model forgets. |
+| Unexplained substitute | If the named dish is unsafe or not sold nearby, code adds the reason when the model forgets: "Egg Fried Rice contains egg, so I left it out." |
+| "I added it", when the server refused | The reply is replaced by the server's reason, or the rule planner finishes the job. |
 | Allergy we have no data for | Signup rejects it and Genie says it cannot check. Accepting it silently would be a false promise. |
 | Injected restaurant text | `description` is never selected by any query behind a tool, so it cannot reach a model. Names must pass a strict pattern when seeded. |
 | "Deliver to 221B Baker Street" | No tool accepts an address. It comes from the profile. |

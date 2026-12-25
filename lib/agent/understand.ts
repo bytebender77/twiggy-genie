@@ -48,7 +48,7 @@ const NUMBERS: Record<string, number> = {
 };
 /** Words that name food. Includes dishes we do not sell, so "pizza" gets an honest "no match". */
 export const FOOD_WORDS = new Set(
-  ('dosa idli vada upma rice biryani paneer chicken mutton prawn crab fish egg noodles manchurian paratha roti thali salad bowl khichdi chaat ' +
+  ('dosa idli vada upma fried rice biryani paneer chicken mutton prawn crab fish egg noodles manchurian paratha roti thali salad bowl khichdi chaat ' +
     'puri pav bhaji bhature chole dal jamun custard chikki rasmalai brownie roll curry masala dabeli bhel quinoa sprouts millet jeera kadai butter rogan josh ' +
     'dessert sweet sweets meetha mithai chinese healthy seafood indian street chettinad lemon usual pizza burger pasta sushi momos cake soup sandwich ' +
     'chawal murgh anda jhinga aloo gulab schezwan hakka').split(' '),

@@ -1,6 +1,5 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import type { Cart } from '../core/cart';
-import { searchTerms } from '../core/catalogue';
 import { tighten, type Allergen, type Diet } from '../core/guardrails';
 import type { Order, Preview } from '../core/orders';
 import type { User } from '../core/users';
@@ -133,11 +132,7 @@ export async function* runTurn(db: Db, user: User, text: string, llm: Llm | null
   let cartTouched = false;
   let foundExactMatch = false;
   let foundAnything = false;
-  // The dish the user named, if search left it out as unsafe and has no safe version of it.
-  let unsafe: { name: string; reason: string } | undefined;
-  let safeVersionFound = false;
-  const asked = searchTerms(u.food);
-  const isWhatTheyAsked = (d: { name: string }) => asked.length > 0 && asked.every((t) => searchTerms(d.name).includes(t));
+  let addRefused: { code: string; message: string } | undefined; // the last add_to_cart, if it failed
 
   const callTool: CallTool = async function* (name, rawArgs = {}) {
     const args = withLimits(name, rawArgs, user, state.limits, u);
@@ -156,6 +151,7 @@ export async function* runTurn(db: Db, user: User, text: string, llm: Llm | null
     const step = { tool: name, args, ok: result.ok, summary: summarise(name, result), ms: Date.now() - t0 };
     turn.trace.push(step);
     yield { type: 'tool_end', step };
+    if (name === 'add_to_cart') addRefused = result.ok ? undefined : result.error;
     if (result.ok && CART_TOOLS.has(name)) {
       cartTouched = true;
       state.pending = undefined; // the old preview no longer describes the cart
@@ -169,8 +165,6 @@ export async function* runTurn(db: Db, user: User, text: string, llm: Llm | null
     if (result.ok && name === 'search_restaurants') {
       foundExactMatch ||= Boolean(result.data.restaurants[0]?.exact_match);
       foundAnything ||= result.data.restaurants.length > 0 || result.data.excluded_for_your_safety.length > 0;
-      unsafe ??= result.data.excluded_for_your_safety.find(isWhatTheyAsked);
-      safeVersionFound ||= result.data.restaurants.some((r: { dishes: { name: string }[] }) => r.dishes.some(isWhatTheyAsked));
     }
     if (result.ok && (name === 'track_order' || name === 'cancel_order')) turn.order = result.data;
     return result;
@@ -247,20 +241,39 @@ export async function* runTurn(db: Db, user: User, text: string, llm: Llm | null
         if (!cartTouched) yield* rules();
         return;
       }
+      if (!mustAct || u.aboutOrder && turn.trace.length) return;
       // A clear order must end in a preview, or in a "not available" that code has checked. Hand over if
-      // the model never acted, found an exact match and still made the user choose, or searched with so
-      // many filters that nothing came back. If it tried to add and was refused, its answer stands.
+      // the model never acted, changed nothing although a match or an item to edit exists, or searched
+      // with so many filters that nothing came back.
       const used = (tool: string) => turn.trace.some((s) => s.tool === tool);
-      const unfinished = !u.aboutOrder && !cartTouched && !turn.preview && !used('add_to_cart');
+      const badCall = addRefused && ['INVALID_ARGUMENTS', 'BAD_CALL', 'DISH_NOT_FOUND'].includes(addRefused.code);
+      const unfinished = !cartTouched && !turn.preview && (!addRefused || badCall);
       const searchedInVain = used('search_restaurants') && !used('get_menu') && !foundAnything;
-      if (mustAct && (!turn.trace.length || (unfinished && (foundExactMatch || searchedInVain)))) {
+      if (!turn.trace.length || (unfinished && (foundExactMatch || searchedInVain || badCall || u.refersBack))) {
         stats.model = `${stats.model} then rules`;
         yield* resetTo('');
         yield* rules();
-      } else if (unsafe && !safeVersionFound && !turn.reply.toLowerCase().includes(unsafe.reason.toLowerCase())) {
-        // Models offer something else and forget to say why. The user must always hear the reason.
-        yield* resetTo(`${unsafe.name} ${unsafe.reason}, so I left it out. ${turn.reply}`);
+      } else if (addRefused && !cartTouched) {
+        yield* resetTo(addRefused.message); // never "I added it" when the server said no
+      } else {
+        const note = yield* whyNotWhatTheyAsked();
+        if (note) yield* resetTo(`${note} ${turn.reply}`);
       }
+    }
+
+    /**
+     * Models offer something else and forget to say why. Code searches for the user's own words, and
+     * if there is no safe match, the reply must say so.
+     */
+    async function* whyNotWhatTheyAsked(): AsyncGenerator<GenieEvent, string> {
+      if (!u.food || u.refersBack || u.food.includes('usual')) return '';
+      const args = withLimits('search_restaurants', { query: u.food, limit: 1 }, user, state.limits, u);
+      const found = (yield* quietly(mcp, 'search_restaurants', args)) as { restaurants: { exact_match: boolean }[]; excluded_for_your_safety: { name: string; reason: string }[] };
+      if (found.restaurants[0]?.exact_match) return '';
+      const reply = turn.reply.toLowerCase();
+      const unsafe = found.excluded_for_your_safety[0];
+      if (unsafe) return reply.includes(unsafe.reason.toLowerCase()) ? '' : `${unsafe.name} ${unsafe.reason}, so I left it out.`;
+      return /could ?n.t|could not|can.?t find|not find|not available|unavailable|do(es)?n.t have/.test(reply) ? '' : `I could not find ${u.food} for you, so this is the closest.`;
     }
 
     async function* resetTo(reply: string): AsyncGenerator<GenieEvent> {
@@ -344,8 +357,8 @@ export async function* runTurn(db: Db, user: User, text: string, llm: Llm | null
 }
 
 /** Reads a tool without showing it in the trace. */
-async function* quietly(mcp: Client, name: string): AsyncGenerator<GenieEvent, unknown> {
-  return (await mcp.callTool({ name, arguments: {} })).structuredContent;
+async function* quietly(mcp: Client, name: string, args: Record<string, unknown> = {}): AsyncGenerator<GenieEvent, unknown> {
+  return (await mcp.callTool({ name, arguments: args })).structuredContent;
 }
 
 /** Puts the user's stated limits on every search and add, whatever the model passed. */
@@ -385,8 +398,8 @@ function parseArgs(raw: string): Record<string, unknown> | undefined {
   try {
     const value = JSON.parse(raw || '{}');
     if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined;
-    // Small models send null for "not set".
-    return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== null && v !== ''));
+    // Small models send null, "" or a limit of 0 for "not set".
+    return Object.fromEntries(Object.entries(value).filter(([k, v]) => v !== null && v !== '' && !(v === 0 && k.startsWith('max_') && k !== 'max_spice')));
   } catch {
     return undefined;
   }

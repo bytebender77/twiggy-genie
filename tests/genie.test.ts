@@ -145,6 +145,29 @@ describe('a model that talks instead of acting', () => {
     const fine = await say(await makeUser(db), 'masala dosa please', [{ name: 'add_to_cart', args: { dish_id: dish().id } }, 'Picked it.']);
     expect(fine.reply).not.toContain('left it out');
   });
+  it('never says it added a dish when the server refused', async () => {
+    const claim = 'I added it to your cart!';
+    const bad = { name: 'add_to_cart', args: { dish_id: 'D999999' } };
+    const res = await say(await makeUser(db), 'masala dosa please', [bad, claim]);
+    expect(res.preview?.items[0]?.name).toMatch(/Masala Dosa/); // the rule planner finished the job
+    expect(res.reply).not.toContain(claim);
+    const peanut = findDish('Bengaluru', (d, r) => r.is_open && d.allergens.includes('peanut'));
+    const unsafe = await say(await makeUser(db, { allergens: ['peanut'] }), 'masala dosa please', [{ name: 'add_to_cart', args: { dish_id: peanut.id } }, claim]);
+    expect(unsafe.reply).toMatch(/peanut/);
+    expect(unsafe.reply).not.toContain(claim);
+  });
+  it('says so when the dish is a substitute', async () => {
+    const user = await makeUser(db, { city: 'Delhi' });
+    const roll = findDish('Delhi', (d, r) => r.is_open && /Chicken Kathi Roll/.test(d.name));
+    const res = await say(user, 'chicken biryani for two', [{ name: 'add_to_cart', args: { dish_id: roll.id, quantity: 2 } }, 'Picked a chicken roll.']);
+    expect(res.reply).toMatch(/could not find chicken biryani/i);
+  });
+  it('finishes an edit the model only talked about', async () => {
+    const user = await makeUser(db, { diet: 'veg' });
+    const first = (await say(user, 'kadai paneer', null)).preview!.items[0]!;
+    const res = await say(user, 'swap the paneer for something less spicy', [{ name: 'view_cart' }, 'Here is a milder option.', 'Here is a milder option.']);
+    expect(res.preview!.items[0]!.spice_level).toBeLessThan(first.spice_level);
+  });
   it('lets a plain question stay a question', async () => {
     const res = await say(await makeUser(db), 'do you have masala dosa?', [{ name: 'search_restaurants', args: { query: 'masala dosa' } }, 'Yes, at three places.']);
     expect(res.preview).toBeUndefined();
