@@ -112,5 +112,7 @@ export async function* planWithRules({ text, u, cart, limits, callTool, say }: I
     if (!added.ok) return yield* say(added.error.message);
     return yield* say(`${note}I picked ${dish.name} from ${best.name}, rated ${dish.rating}.`);
   }
-  yield* say(`${note}I could not find a match you can safely have. Try another dish or cuisine?`);
+  if (place) return yield* say(`I could not find "${place}" in your city. Try another restaurant or dish?`);
+  const what = base.query ? `${base.query}${limits.maxTotal ? ` within ₹${limits.maxTotal}` : ''}` : 'a match';
+  yield* say(`${note}I could not find ${what} that you can safely have. Try another dish or cuisine?`);
 }

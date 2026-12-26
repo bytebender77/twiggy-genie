@@ -67,6 +67,7 @@ Without an LLM key, Genie uses its rule-based planner. To add a model, copy `.en
 | `npm test` | 96 tests. Set `TEST_DATABASE_URL` to run them on a real Postgres server. |
 | `npm run eval` | All 40 intents plus multi-turn scenarios with your LLM. |
 | `npm run eval -- --rules` | The same without an LLM. |
+| `npm run eval -- --url https://twiggy-genie-umber-one.vercel.app` | The same against a deployed app. |
 | `npm run chat -- '{"diet":"veg","city":"Pune"}' 'kadai paneer' 'make it two'` | Talk to Genie in the terminal and see each tool call. |
 | `npm run mcp:smoke -- https://twiggy-genie-umber-one.vercel.app` | Checks a deployed server from outside. |
 
@@ -82,21 +83,25 @@ On Vercel, Genie uses AI Gateway with the deployment's own identity, so there is
 
 `npm run eval` plays each of the 40 dataset intents as a full conversation: user, Genie, MCP server, database, then "yes". It also plays 9 multi-turn scenarios, such as edits, a late allergy, Hinglish, and saying no. A task fails if a dish breaks the user's diet, allergens or limits, if anything is ordered before a yes, or if Genie swaps the dish without saying so. The scorer checks dishes against the raw dataset, not against what the app says about them.
 
-| | Local 7B model (`qwen2.5:7b-instruct`) | Rules only, no LLM |
-|---|---|---|
-| Intents passed | 40 / 40 | 40 / 40 |
-| Multi-turn passed | 9 / 9 | 9 / 9 |
-| Constraint violations | 0 | 0 |
-| Finished by the rule planner | 14 of 40 | all |
-| Average tool calls | 2.8 | 3.2 |
-| Time to the first full reply, p50 | 22 s on a laptop | under 0.1 s |
-| Cost per task | $0, runs locally | $0 |
+| | Gemini, on the live site | Local 7B model (`qwen2.5:7b-instruct`) | Rules only, no LLM |
+|---|---|---|---|
+| Intents passed | 40 / 40 | 40 / 40 | 40 / 40 |
+| Multi-turn passed | 9 / 9 | 9 / 9 | 9 / 9 |
+| Constraint violations | 0 | 0 | 0 |
+| Finished by the rule planner | 9 of 40 | 14 of 40 | all |
+| Average tool calls | 3.7 | 2.8 | 3.2 |
+| Time to the first full reply, p50 | 2.3 s | 22 s on a laptop | under 0.1 s |
+| Time to the first full reply, p95 | 25.8 s | not usable, the laptop slept | 0.2 s |
+| Cost per task | about $0.003 at paid prices | $0, runs locally | $0 |
+
+The Gemini column is `gemini-3.5-flash-lite` with `gemini-3.1-flash-lite` as its backup, measured over the public API with `npm run eval -- --url`.
 
 Read these with care:
 
 - The same intents were used to find and fix problems, so 40/40 shows that known cases work. It does not predict the score on new wording.
-- The model did not finish every task alone. In 14 of 40, code handed over to the rule planner. Two of those were timeouts while the laptop slept, which also makes the p95 of that run meaningless.
-- Before the last round of fixes, the same model passed 37 of 40 intents and 8 of 9 multi-turn chats.
+- The models did not finish every task alone. "Finished by the rule planner" counts the tasks where code took over.
+- The Gemini p95 is four replies that waited out a 25 second timeout. The first model now gets 8 seconds before the backup is tried. That change came after this run.
+- Before the last round of fixes, the local model passed 37 of 40 intents and 8 of 9 multi-turn chats.
 
 Raw results are in [`evals/results`](evals/results).
 

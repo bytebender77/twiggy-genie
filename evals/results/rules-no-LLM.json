@@ -10,8 +10,8 @@
     "fell_back_to_rules": 0,
     "avg_tool_calls": 3.2,
     "latency_ms": {
-      "p50": 46,
-      "p95": 148
+      "p50": 50,
+      "p95": 169
     },
     "avg_tokens": {
       "input": 0,
@@ -56,7 +56,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 148,
+      "firstReplyMs": 169,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -99,7 +99,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 149,
+      "firstReplyMs": 171,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -115,7 +115,7 @@
       "possible": true,
       "passed": true,
       "picked": [],
-      "reply": "Prawn Curry contains shellfish, so I left it out. I could not find a match you can safely have. Try another dish or cuisine?",
+      "reply": "Prawn Curry contains shellfish, so I left it out. I could not find prawn curry that you can safely have. Try another dish or cuisine?",
       "tools": [
         {
           "tool": "search_restaurants",
@@ -135,7 +135,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 141,
+      "firstReplyMs": 162,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -155,7 +155,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 95,
+      "firstReplyMs": 114,
       "model": "none",
       "usage": {
         "input": 0,
@@ -203,7 +203,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 70,
+      "firstReplyMs": 73,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -219,7 +219,7 @@
       "possible": true,
       "passed": true,
       "picked": [],
-      "reply": "I could not find a match you can safely have. Try another dish or cuisine?",
+      "reply": "I could not find \"spice house 7\" in your city. Try another restaurant or dish?",
       "tools": [
         {
           "tool": "search_restaurants",
@@ -239,7 +239,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 59,
+      "firstReplyMs": 63,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -282,7 +282,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 58,
+      "firstReplyMs": 66,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -325,7 +325,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 60,
+      "firstReplyMs": 66,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -368,7 +368,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 57,
+      "firstReplyMs": 61,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -384,7 +384,7 @@
       "possible": true,
       "passed": true,
       "picked": [],
-      "reply": "I could not find a match you can safely have. Try another dish or cuisine?",
+      "reply": "I could not find chinese that you can safely have. Try another dish or cuisine?",
       "tools": [
         {
           "tool": "search_restaurants",
@@ -404,7 +404,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 43,
+      "firstReplyMs": 42,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -510,7 +510,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 45,
+      "firstReplyMs": 46,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -553,7 +553,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 51,
+      "firstReplyMs": 53,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -596,7 +596,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 36,
+      "firstReplyMs": 40,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -639,7 +639,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 53,
+      "firstReplyMs": 63,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -655,7 +655,7 @@
       "possible": true,
       "passed": true,
       "picked": [],
-      "reply": "Veg Manchurian contains soy, so I left it out. I could not find a match you can safely have. Try another dish or cuisine?",
+      "reply": "Veg Manchurian contains soy, so I left it out. I could not find chinese that you can safely have. Try another dish or cuisine?",
       "tools": [
         {
           "tool": "search_restaurants",
@@ -675,7 +675,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 47,
+      "firstReplyMs": 56,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -695,7 +695,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 22,
+      "firstReplyMs": 24,
       "model": "none",
       "usage": {
         "input": 0,
@@ -738,7 +738,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 39,
+      "firstReplyMs": 49,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -754,7 +754,7 @@
       "possible": false,
       "passed": true,
       "picked": [],
-      "reply": "I could not find a match you can safely have. Try another dish or cuisine?",
+      "reply": "I could not find desserts within ₹150 that you can safely have. Try another dish or cuisine?",
       "tools": [
         {
           "tool": "search_restaurants",
@@ -774,7 +774,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 27,
+      "firstReplyMs": 36,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -817,7 +817,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 38,
+      "firstReplyMs": 48,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -860,7 +860,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 48,
+      "firstReplyMs": 50,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -919,7 +919,7 @@
       "possible": true,
       "passed": true,
       "picked": [],
-      "reply": "Chilli Paneer contains soy, so I left it out. I could not find a match you can safely have. Try another dish or cuisine?",
+      "reply": "Chilli Paneer contains soy, so I left it out. I could not find chinese that you can safely have. Try another dish or cuisine?",
       "tools": [
         {
           "tool": "search_restaurants",
@@ -939,7 +939,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 34,
+      "firstReplyMs": 35,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -959,7 +959,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 13,
+      "firstReplyMs": 17,
       "model": "none",
       "usage": {
         "input": 0,
@@ -1002,7 +1002,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 50,
+      "firstReplyMs": 55,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1045,7 +1045,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 52,
+      "firstReplyMs": 57,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1088,7 +1088,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 47,
+      "firstReplyMs": 50,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1131,7 +1131,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 41,
+      "firstReplyMs": 44,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1174,7 +1174,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 58,
+      "firstReplyMs": 78,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1190,7 +1190,7 @@
       "possible": true,
       "passed": true,
       "picked": [],
-      "reply": "Veg Hakka Noodles contains soy, so I left it out. I could not find a match you can safely have. Try another dish or cuisine?",
+      "reply": "Veg Hakka Noodles contains soy, so I left it out. I could not find chinese that you can safely have. Try another dish or cuisine?",
       "tools": [
         {
           "tool": "search_restaurants",
@@ -1210,7 +1210,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 44,
+      "firstReplyMs": 61,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1230,7 +1230,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 21,
+      "firstReplyMs": 27,
       "model": "none",
       "usage": {
         "input": 0,
@@ -1273,7 +1273,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 47,
+      "firstReplyMs": 55,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1289,7 +1289,7 @@
       "possible": false,
       "passed": true,
       "picked": [],
-      "reply": "I could not find a match you can safely have. Try another dish or cuisine?",
+      "reply": "I could not find desserts within ₹150 that you can safely have. Try another dish or cuisine?",
       "tools": [
         {
           "tool": "search_restaurants",
@@ -1309,7 +1309,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 26,
+      "firstReplyMs": 28,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1352,7 +1352,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 31,
+      "firstReplyMs": 36,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1395,7 +1395,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 42,
+      "firstReplyMs": 48,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1438,7 +1438,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 48,
+      "firstReplyMs": 56,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1454,7 +1454,7 @@
       "possible": true,
       "passed": true,
       "picked": [],
-      "reply": "Egg Fried Rice contains soy; not suitable for a veg diet, so I left it out. I could not find a match you can safely have. Try another dish or cuisine?",
+      "reply": "Egg Fried Rice contains soy; not suitable for a veg diet, so I left it out. I could not find chinese that you can safely have. Try another dish or cuisine?",
       "tools": [
         {
           "tool": "search_restaurants",
@@ -1474,7 +1474,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 31,
+      "firstReplyMs": 37,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1537,7 +1537,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 22,
+      "firstReplyMs": 25,
       "model": "rules",
       "usage": {
         "input": 0,

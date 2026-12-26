@@ -30,15 +30,17 @@ const models = () => (process.env.LLM_MODEL ?? 'google/gemini-3.1-flash-lite').s
 export async function* callLlm(messages: Message[], tools: Tool[], mustCallTool: boolean): AsyncGenerator<string, Completion> {
   const auth = await credentials();
   if (!auth) throw new Error('No LLM configured: set LLM_API_KEY');
-  const client = new OpenAI({ ...auth, timeout: Number(process.env.LLM_TIMEOUT_MS ?? 25_000), maxRetries: models().length > 1 ? 0 : 1 }); // with a backup, switching beats waiting
+  const client = new OpenAI({ ...auth, timeout: Number(process.env.LLM_TIMEOUT_MS ?? 25_000), maxRetries: 1 });
+  // While a backup is left, switching beats waiting or retrying.
+  const impatient = { timeout: Math.min(8_000, client.timeout), maxRetries: 0 };
 
   let lastError: unknown;
-  for (const model of models()) {
+  for (const [i, model] of models().entries()) {
     let started = false;
     try {
       const stream = await client.chat.completions.create({
         model, messages, tools, tool_choice: mustCallTool ? 'required' : 'auto', temperature: 0.2, stream: true, stream_options: { include_usage: true },
-      });
+      }, i < models().length - 1 ? impatient : {});
       const out: Completion = { text: '', toolCalls: [], usage: { input: 0, output: 0 }, model };
       for await (const chunk of stream) {
         if (chunk.usage) out.usage = { input: chunk.usage.prompt_tokens, output: chunk.usage.completion_tokens };
