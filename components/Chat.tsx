@@ -17,7 +17,7 @@ const TOOL_TEXT: Record<string, string> = {
 function ideas(user: User): string[] {
   const hour = Number(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', hourCycle: 'h23' }));
   const meat = user.diet === 'nonveg';
-  if (hour >= 5 && hour < 11) return ['Idli sambar for breakfast', 'Masala dosa under ₹200', 'Kuch halka nashta'];
+  if (hour >= 5 && hour < 11) return ['Idli sambar for breakfast', 'Something spicy under ₹300', 'Kuch halka nashta'];
   if (hour < 16 && hour >= 11) return [meat ? 'Chicken biryani for two' : 'Veg biryani for two', 'A light lunch under ₹300', 'Kuch teekha, 300 ke andar'];
   if (hour < 19 && hour >= 16) return ['Chaat for the evening', 'Something sweet under ₹150', 'Pav bhaji, jaldi'];
   if (hour >= 19 && hour < 23) return [meat ? 'Butter chicken for dinner' : 'Dal makhani for dinner', 'Something spicy that arrives in 40 minutes', 'My usual'];

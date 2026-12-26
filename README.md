@@ -76,7 +76,7 @@ Without an LLM key, Genie uses its rule-based planner. To add a model, copy `.en
 2. In the project's **Storage** tab, add Neon Postgres. It sets `DATABASE_URL`.
 3. Redeploy. The build creates the tables and loads the dataset.
 
-On Vercel, Genie uses AI Gateway with the deployment's own identity, so there is no key to store. To use another provider, set the `LLM_` variables.
+On Vercel, Genie uses AI Gateway with the deployment's own identity, so there is no key to store. The gateway's free credit needs a card on the Vercel account. To use another provider, such as Gemini, set the `LLM_` variables instead.
 
 ## Evals
 

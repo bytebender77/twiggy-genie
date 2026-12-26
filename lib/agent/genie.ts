@@ -273,7 +273,7 @@ export async function* runTurn(db: Db, user: User, text: string, llm: Llm | null
       const reply = turn.reply.toLowerCase();
       const unsafe = found.excluded_for_your_safety[0];
       if (unsafe) return reply.includes(unsafe.reason.toLowerCase()) ? '' : `${unsafe.name} ${unsafe.reason}, so I left it out.`;
-      return /could ?n.t|could not|can.?t find|not find|not available|unavailable|do(es)?n.t have/.test(reply) ? '' : `I could not find ${u.food} for you, so this is the closest.`;
+      return /could ?n.t|could not|can.?t find|not find|not available|unavailable|do(es)?n.t have/.test(reply) ? '' : `I could not find ${u.food}${state.limits.maxTotal ? ` within ${rupees(state.limits.maxTotal)}` : ''} near you, so this is the closest.`;
     }
 
     async function* resetTo(reply: string): AsyncGenerator<GenieEvent> {

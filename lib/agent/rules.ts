@@ -102,7 +102,7 @@ export async function* planWithRules({ text, u, cart, limits, callTool, say }: I
     const best = res.data.restaurants[0];
     if (!best) continue;
     if (place && !best.exact_match) return yield* say(`I could not find "${place}" in your city. Would you like me to pick somewhere similar?`);
-    if (!best.exact_match && !unsafe) note += `I could not find ${base.query} near you, so here is the closest. `;
+    if (!best.exact_match && !unsafe) note += `I could not find ${base.query}${limits.maxTotal ? ` within ₹${limits.maxTotal}` : ''} near you, so here is the closest. `;
     else if (i === 2 && (u.maxEta || u.minSpice)) note += 'Nothing matched everything you asked for, so this is the closest. ';
     const dish: DishCard = best.dishes[0];
     if (cart.restaurant && cart.restaurant.restaurant_id !== best.restaurant_id) {

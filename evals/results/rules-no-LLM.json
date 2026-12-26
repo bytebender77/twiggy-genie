@@ -10,8 +10,8 @@
     "fell_back_to_rules": 0,
     "avg_tool_calls": 3.2,
     "latency_ms": {
-      "p50": 45,
-      "p95": 194
+      "p50": 51,
+      "p95": 158
     },
     "avg_tokens": {
       "input": 0,
@@ -56,7 +56,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 194,
+      "firstReplyMs": 158,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -99,7 +99,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 196,
+      "firstReplyMs": 160,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -135,7 +135,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 187,
+      "firstReplyMs": 150,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -155,7 +155,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 131,
+      "firstReplyMs": 101,
       "model": "none",
       "usage": {
         "input": 0,
@@ -203,7 +203,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 72,
+      "firstReplyMs": 76,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -239,7 +239,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 61,
+      "firstReplyMs": 65,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -282,7 +282,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 63,
+      "firstReplyMs": 71,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -325,7 +325,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 63,
+      "firstReplyMs": 74,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -368,7 +368,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 58,
+      "firstReplyMs": 68,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -404,7 +404,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 40,
+      "firstReplyMs": 56,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -424,7 +424,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 8,
+      "firstReplyMs": 9,
       "model": "none",
       "usage": {
         "input": 0,
@@ -467,7 +467,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 44,
+      "firstReplyMs": 51,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -510,7 +510,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 43,
+      "firstReplyMs": 49,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -553,7 +553,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 48,
+      "firstReplyMs": 59,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -596,7 +596,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 35,
+      "firstReplyMs": 40,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -639,7 +639,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 57,
+      "firstReplyMs": 60,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -675,7 +675,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 51,
+      "firstReplyMs": 53,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -695,7 +695,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 23,
+      "firstReplyMs": 24,
       "model": "none",
       "usage": {
         "input": 0,
@@ -738,7 +738,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 45,
+      "firstReplyMs": 49,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -774,7 +774,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 32,
+      "firstReplyMs": 35,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -817,7 +817,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 40,
+      "firstReplyMs": 45,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -860,7 +860,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 45,
+      "firstReplyMs": 50,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -903,7 +903,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 42,
+      "firstReplyMs": 46,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -959,7 +959,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 16,
+      "firstReplyMs": 14,
       "model": "none",
       "usage": {
         "input": 0,
@@ -1002,7 +1002,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 57,
+      "firstReplyMs": 55,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1045,7 +1045,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 59,
+      "firstReplyMs": 60,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1174,7 +1174,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 57,
+      "firstReplyMs": 68,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1210,7 +1210,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 43,
+      "firstReplyMs": 50,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1230,7 +1230,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 20,
+      "firstReplyMs": 24,
       "model": "none",
       "usage": {
         "input": 0,
@@ -1273,7 +1273,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 48,
+      "firstReplyMs": 51,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1309,7 +1309,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 25,
+      "firstReplyMs": 27,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1352,7 +1352,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 31,
+      "firstReplyMs": 36,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1395,7 +1395,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 42,
+      "firstReplyMs": 52,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1438,7 +1438,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 49,
+      "firstReplyMs": 58,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1474,7 +1474,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 31,
+      "firstReplyMs": 35,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1494,7 +1494,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 6,
+      "firstReplyMs": 9,
       "model": "none",
       "usage": {
         "input": 0,
@@ -1537,7 +1537,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 21,
+      "firstReplyMs": 26,
       "model": "rules",
       "usage": {
         "input": 0,
