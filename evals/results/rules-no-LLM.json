@@ -10,8 +10,8 @@
     "fell_back_to_rules": 0,
     "avg_tool_calls": 3.2,
     "latency_ms": {
-      "p50": 51,
-      "p95": 158
+      "p50": 46,
+      "p95": 148
     },
     "avg_tokens": {
       "input": 0,
@@ -56,7 +56,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 158,
+      "firstReplyMs": 148,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -99,7 +99,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 160,
+      "firstReplyMs": 149,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -135,7 +135,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 150,
+      "firstReplyMs": 141,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -151,11 +151,11 @@
       "possible": true,
       "passed": true,
       "picked": [],
-      "reply": "What are you in the mood for: idli, dosa or something light?",
+      "reply": "What are you in the mood for: a thali, biryani or something light?",
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 101,
+      "firstReplyMs": 95,
       "model": "none",
       "usage": {
         "input": 0,
@@ -203,7 +203,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 76,
+      "firstReplyMs": 70,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -239,7 +239,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 65,
+      "firstReplyMs": 59,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -282,7 +282,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 71,
+      "firstReplyMs": 58,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -325,7 +325,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 74,
+      "firstReplyMs": 60,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -368,7 +368,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 68,
+      "firstReplyMs": 57,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -404,7 +404,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 56,
+      "firstReplyMs": 43,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -424,7 +424,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 9,
+      "firstReplyMs": 8,
       "model": "none",
       "usage": {
         "input": 0,
@@ -467,7 +467,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 51,
+      "firstReplyMs": 46,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -510,7 +510,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 49,
+      "firstReplyMs": 45,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -553,7 +553,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 59,
+      "firstReplyMs": 51,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -596,7 +596,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 40,
+      "firstReplyMs": 36,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -639,7 +639,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 60,
+      "firstReplyMs": 53,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -675,7 +675,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 53,
+      "firstReplyMs": 47,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -695,7 +695,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 24,
+      "firstReplyMs": 22,
       "model": "none",
       "usage": {
         "input": 0,
@@ -738,7 +738,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 49,
+      "firstReplyMs": 39,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -774,7 +774,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 35,
+      "firstReplyMs": 27,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -817,7 +817,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 45,
+      "firstReplyMs": 38,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -860,7 +860,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 50,
+      "firstReplyMs": 48,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -903,7 +903,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 46,
+      "firstReplyMs": 44,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -939,7 +939,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 36,
+      "firstReplyMs": 34,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -959,7 +959,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 14,
+      "firstReplyMs": 13,
       "model": "none",
       "usage": {
         "input": 0,
@@ -1002,7 +1002,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 55,
+      "firstReplyMs": 50,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1045,7 +1045,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 60,
+      "firstReplyMs": 52,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1088,7 +1088,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 54,
+      "firstReplyMs": 47,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1131,7 +1131,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 48,
+      "firstReplyMs": 41,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1174,7 +1174,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 68,
+      "firstReplyMs": 58,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1210,7 +1210,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 50,
+      "firstReplyMs": 44,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1230,7 +1230,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 24,
+      "firstReplyMs": 21,
       "model": "none",
       "usage": {
         "input": 0,
@@ -1273,7 +1273,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 51,
+      "firstReplyMs": 47,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1309,7 +1309,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 27,
+      "firstReplyMs": 26,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1352,7 +1352,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 36,
+      "firstReplyMs": 31,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1395,7 +1395,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 52,
+      "firstReplyMs": 42,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1438,7 +1438,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 58,
+      "firstReplyMs": 48,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1474,7 +1474,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 35,
+      "firstReplyMs": 31,
       "model": "rules",
       "usage": {
         "input": 0,
@@ -1494,7 +1494,7 @@
       "tools": [],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 9,
+      "firstReplyMs": 8,
       "model": "none",
       "usage": {
         "input": 0,
@@ -1537,7 +1537,7 @@
       ],
       "guardrailBlocks": 0,
       "usedFallback": false,
-      "firstReplyMs": 26,
+      "firstReplyMs": 22,
       "model": "rules",
       "usage": {
         "input": 0,

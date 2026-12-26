@@ -30,7 +30,7 @@ const models = () => (process.env.LLM_MODEL ?? 'google/gemini-3.1-flash-lite').s
 export async function* callLlm(messages: Message[], tools: Tool[], mustCallTool: boolean): AsyncGenerator<string, Completion> {
   const auth = await credentials();
   if (!auth) throw new Error('No LLM configured: set LLM_API_KEY');
-  const client = new OpenAI({ ...auth, timeout: Number(process.env.LLM_TIMEOUT_MS ?? 25_000), maxRetries: 1 });
+  const client = new OpenAI({ ...auth, timeout: Number(process.env.LLM_TIMEOUT_MS ?? 25_000), maxRetries: models().length > 1 ? 0 : 1 }); // with a backup, switching beats waiting
 
   let lastError: unknown;
   for (const model of models()) {
@@ -61,6 +61,7 @@ export async function* callLlm(messages: Message[], tools: Tool[], mustCallTool:
       out.toolCalls = out.toolCalls.filter(Boolean).map((c, i) => ({ ...c, id: c.id || `call_${i}` }));
       return out;
     } catch (err) {
+      console.warn(`${model} failed`, err instanceof Error ? err.message.slice(0, 300) : err);
       lastError = err;
       if (started) break; // text is already on screen, so do not start over with another model
     }

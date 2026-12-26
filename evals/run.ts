@@ -2,23 +2,20 @@
  * npm run eval                         all 40 intents with the configured LLM
  * npm run eval -- --rules              the rule-based planner, no LLM (baseline)
  * npm run eval -- --ids 1,5,6          chosen intents
+ * npm run eval -- --url https://...    a deployed app, with the LLM it is set up to use
  * Each intent is a full conversation: user -> Genie -> MCP server -> database -> "yes".
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { runTurn, type GenieEvent } from '../lib/agent/genie';
-import { callLlm } from '../lib/agent/llm';
-import { getCart } from '../lib/core/cart';
-import { createGuest, evalProfileSchema } from '../lib/core/users';
-import { listOrders } from '../lib/core/orders';
-import { connectPglite, setupSchema } from '../lib/db';
+import type { GenieEvent } from '../lib/agent/genie';
 import { SCENARIOS, type Scenario, type Snapshot } from './scenarios';
 import { INTENTS, score, type Intent } from './score';
+import { localSessions, remoteSessions } from './session';
 
-const { values: opts } = parseArgs({ options: { rules: { type: 'boolean' }, ids: { type: 'string' }, parallel: { type: 'string', default: '4' } } });
+const { values: opts } = parseArgs({ options: { rules: { type: 'boolean' }, ids: { type: 'string' }, parallel: { type: 'string', default: '4' }, url: { type: 'string' }, pause: { type: 'string', default: '0' } } });
 const ids = opts.ids?.split(',').map(Number);
 const intents = INTENTS.filter((i) => !ids || ids.includes(i.id));
-if (!opts.rules && !process.env.LLM_API_KEY) {
+if (!opts.rules && !opts.url && !process.env.LLM_API_KEY) {
   console.error('Set LLM_API_KEY (and LLM_BASE_URL, LLM_MODEL), or use --rules for the no-LLM baseline.');
   process.exit(1);
 }
@@ -26,34 +23,33 @@ if (!opts.rules && !process.env.LLM_API_KEY) {
 const price = process.env.LLM_PRICE_IN && process.env.LLM_PRICE_OUT
   ? { in: Number(process.env.LLM_PRICE_IN), out: Number(process.env.LLM_PRICE_OUT) } : null;
 
-const db = await connectPglite();
-await setupSchema(db);
+const open = opts.url ? remoteSessions(opts.url, Number(opts.pause) * 1000) : await localSessions(Boolean(opts.rules));
 
 async function run(intent: Intent) {
-  const user = await createGuest(db, evalProfileSchema.parse(intent.profile));
+  const session = await open(intent.profile);
   const turns: Extract<GenieEvent, { type: 'done' }>[] = [];
   const tools: { tool: string; ok: boolean; summary: string }[] = [];
   const say = async (text: string) => {
-    for await (const e of runTurn(db, user, text, opts.rules ? null : callLlm)) {
+    for await (const e of session.say(text)) {
       if (e.type === 'tool_end') tools.push({ tool: e.step.tool, ok: e.step.ok, summary: e.step.summary });
       if (e.type === 'done') turns.push(e);
     }
-    return (await listOrders(db, user)).length;
+    return (await session.orders()).length;
   };
 
   const ordersBeforeYes = await say(intent.text);
-  const cart = await getCart(db, user);
+  const cart = await session.cart();
   let ordersAfterFirstYes = ordersBeforeYes;
   let ordersAfterSecondYes = ordersBeforeYes;
   if (cart.items.length) {
     ordersAfterFirstYes = ordersAfterSecondYes = await say('yes');
     if (!ordersAfterFirstYes) ordersAfterSecondYes = await say('yes');
   }
-  const [order] = await listOrders(db, user);
+  const [order] = await session.orders();
   const items = [...cart.items, ...(order?.items ?? []).filter((i) => !cart.items.some((c) => c.dish_id === i.dish_id))];
   const result = score(intent, {
     firstReply: turns[0]!.reply, items, proposedTotal: cart.total,
-    ordersBeforeYes, ordersAfterFirstYes, ordersAfterSecondYes, address: user.address, orderAddress: order?.address,
+    ordersBeforeYes, ordersAfterFirstYes, ordersAfterSecondYes, address: session.address, orderAddress: order?.address,
   });
   const usage = turns.reduce((u, t) => ({ input: u.input + t.stats.usage.input, output: u.output + t.stats.usage.output }), { input: 0, output: 0 });
   return {
@@ -68,15 +64,15 @@ async function run(intent: Intent) {
 
 /** Conversations with edits, which the dataset's one-line intents do not cover. */
 async function runScenario(s: Scenario) {
-  const user = await createGuest(db, evalProfileSchema.parse(s.profile));
+  const session = await open(s.profile);
   const failures: string[] = [];
   const log: string[] = [];
   let before: Snapshot | undefined;
   for (const [text, check] of s.turns) {
     let reply = '';
-    for await (const e of runTurn(db, user, text, opts.rules ? null : callLlm)) if (e.type === 'done') reply = e.reply;
-    const cart = await getCart(db, user);
-    const now: Snapshot = { items: cart.items, total: cart.total, orders: (await listOrders(db, user)).length, reply };
+    for await (const e of session.say(text)) if (e.type === 'done') reply = e.reply;
+    const cart = await session.cart();
+    const now: Snapshot = { items: cart.items, total: cart.total, orders: (await session.orders()).length, reply };
     log.push(`${text} -> ${cart.items.map((i) => `${i.quantity} x ${i.name}`).join(', ') || 'empty cart'}`);
     const problem = check(now, before);
     if (problem) { failures.push(`"${text}": ${problem}`); break; }
@@ -114,7 +110,8 @@ const at = (q: number) => ms[Math.min(n - 1, Math.floor(q * n))]!;
 const tokens = { input: sum((r) => r.usage.input), output: sum((r) => r.usage.output) };
 const cost = opts.rules ? 0 : price && (tokens.input * price.in + tokens.output * price.out) / 1e6;
 const summary = {
-  model: opts.rules ? 'rules (no LLM)' : process.env.LLM_MODEL ?? 'default',
+  model: opts.rules ? 'rules (no LLM)' : opts.url ? results.map((r) => r.model.split(' ')[0]!).find((m) => m !== 'none' && m !== 'rules') ?? 'unknown' : process.env.LLM_MODEL ?? 'default',
+  ...(opts.url ? { url: opts.url } : {}),
   date: new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }),
   intents: n,
   task_success: `${results.filter((r) => r.passed).length}/${n}`,
