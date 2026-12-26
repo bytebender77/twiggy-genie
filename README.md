@@ -64,7 +64,7 @@ Without an LLM key, Genie uses its rule-based planner. To add a model, copy `.en
 
 | Command | |
 |---|---|
-| `npm test` | 95 tests. Set `TEST_DATABASE_URL` to run them on a real Postgres server. |
+| `npm test` | 96 tests. Set `TEST_DATABASE_URL` to run them on a real Postgres server. |
 | `npm run eval` | All 40 intents plus multi-turn scenarios with your LLM. |
 | `npm run eval -- --rules` | The same without an LLM. |
 | `npm run chat -- '{"diet":"veg","city":"Pune"}' 'kadai paneer' 'make it two'` | Talk to Genie in the terminal and see each tool call. |

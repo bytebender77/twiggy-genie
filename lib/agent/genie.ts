@@ -329,7 +329,9 @@ export async function* runTurn(db: Db, user: User, text: string, llm: Llm | null
 
         push({
           role: 'assistant', content: out.text || null,
-          tool_calls: out.toolCalls.map((c) => ({ id: c.id, type: 'function', function: { name: c.name, arguments: c.args || '{}' } })),
+          tool_calls: out.toolCalls.map((c) => ({
+            id: c.id, type: 'function', function: { name: c.name, arguments: c.args || '{}' }, ...(c.extra ? { extra_content: c.extra } : {}),
+          })),
         });
         for (const call of out.toolCalls) {
           const args = parseArgs(call.args);

@@ -2,7 +2,8 @@ import OpenAI from 'openai';
 
 export type Message = OpenAI.Chat.Completions.ChatCompletionMessageParam;
 export type Tool = OpenAI.Chat.Completions.ChatCompletionTool;
-export interface ToolCall { id: string; name: string; args: string }
+/** `extra` is Gemini's signature for the call. Gemini 3 rejects the next request if it is not sent back. */
+export interface ToolCall { id: string; name: string; args: string; extra?: unknown }
 export interface Usage { input: number; output: number }
 export interface Completion { text: string; toolCalls: ToolCall[]; usage: Usage; model: string }
 
@@ -53,6 +54,8 @@ export async function* callLlm(messages: Message[], tools: Tool[], mustCallTool:
           if (part.id) call.id = part.id;
           if (part.function?.name) call.name = part.function.name;
           call.args += part.function?.arguments ?? '';
+          const { extra_content } = part as { extra_content?: unknown };
+          if (extra_content) call.extra = extra_content;
         }
       }
       out.toolCalls = out.toolCalls.filter(Boolean).map((c, i) => ({ ...c, id: c.id || `call_${i}` }));
