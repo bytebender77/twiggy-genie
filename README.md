@@ -6,12 +6,12 @@ Order food by saying what you want, from Twiggy's own chat or from any assistant
 
 Genie finds it, shows the total and waits for your yes. Diet, allergies and spending limits are enforced by the server, not by the prompt.
 
-**Live app:** LIVE_URL · **MCP endpoint:** `LIVE_URL/mcp` · **How it works:** [ARCHITECTURE.md](ARCHITECTURE.md)
+**Live app:** https://twiggy-genie-umber-one.vercel.app · **MCP endpoint:** `https://twiggy-genie-umber-one.vercel.app/mcp` · **How it works:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Get a test token
 
 ```bash
-curl -X POST LIVE_URL/api/eval/token -H 'content-type: application/json' \
+curl -X POST https://twiggy-genie-umber-one.vercel.app/api/eval/token -H 'content-type: application/json' \
   -d '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}'
 ```
 
@@ -22,13 +22,13 @@ This creates a new user with that profile and returns `{"token": "twg_..."}`. Fo
 **MCP Inspector**
 
 ```bash
-npx @modelcontextprotocol/inspector --cli LIVE_URL/mcp --transport http --header "Authorization: Bearer TOKEN" --method tools/list
+npx @modelcontextprotocol/inspector --cli https://twiggy-genie-umber-one.vercel.app/mcp --transport http --header "Authorization: Bearer TOKEN" --method tools/list
 ```
 
 **Cursor** (`~/.cursor/mcp.json`)
 
 ```json
-{ "mcpServers": { "twiggy": { "url": "LIVE_URL/mcp", "headers": { "Authorization": "Bearer TOKEN" } } } }
+{ "mcpServers": { "twiggy": { "url": "https://twiggy-genie-umber-one.vercel.app/mcp", "headers": { "Authorization": "Bearer TOKEN" } } } }
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`)
@@ -36,7 +36,7 @@ npx @modelcontextprotocol/inspector --cli LIVE_URL/mcp --transport http --header
 ```json
 { "mcpServers": { "twiggy": {
   "command": "npx",
-  "args": ["-y", "mcp-remote", "LIVE_URL/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
+  "args": ["-y", "mcp-remote", "https://twiggy-genie-umber-one.vercel.app/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
   "env": { "TWIGGY_AUTH": "Bearer TOKEN" }
 } } }
 ```
@@ -68,7 +68,7 @@ Without an LLM key, Genie uses its rule-based planner. To add a model, copy `.en
 | `npm run eval` | All 40 intents plus multi-turn scenarios with your LLM. |
 | `npm run eval -- --rules` | The same without an LLM. |
 | `npm run chat -- '{"diet":"veg","city":"Pune"}' 'kadai paneer' 'make it two'` | Talk to Genie in the terminal and see each tool call. |
-| `npm run mcp:smoke -- LIVE_URL` | Checks a deployed server from outside. |
+| `npm run mcp:smoke -- https://twiggy-genie-umber-one.vercel.app` | Checks a deployed server from outside. |
 
 ## Deploy
 
@@ -82,20 +82,34 @@ On Vercel, Genie uses AI Gateway with the deployment's own identity, so there is
 
 `npm run eval` plays each of the 40 dataset intents as a full conversation: user, Genie, MCP server, database, then "yes". It also plays 9 multi-turn scenarios, such as edits, a late allergy, Hinglish, and saying no. A task fails if a dish breaks the user's diet, allergens or limits, if anything is ordered before a yes, or if Genie swaps the dish without saying so. The scorer checks dishes against the raw dataset, not against what the app says about them.
 
-| | Rules only, no LLM |
-|---|---|
-| Intents passed | 40 / 40 |
-| Multi-turn passed | 9 / 9 |
-| Constraint violations | 0 |
-| Average tool calls | 3.2 |
-| Time to the first full reply, p50 / p95 | 58 / 204 ms |
-| Cost per task | $0 |
+| | Local 7B model (`qwen2.5:7b-instruct`) | Rules only, no LLM |
+|---|---|---|
+| Intents passed | 40 / 40 | 40 / 40 |
+| Multi-turn passed | 9 / 9 | 9 / 9 |
+| Constraint violations | 0 | 0 |
+| Finished by the rule planner | 14 of 40 | all |
+| Average tool calls | 2.8 | 3.2 |
+| Time to the first full reply, p50 | 22 s on a laptop | under 0.1 s |
+| Cost per task | $0, runs locally | $0 |
 
-The rules were written with these intents in view, so 40/40 shows that nothing regressed, not how well they handle new wording. That is the model's job.
+Read these with care:
+
+- The same intents were used to find and fix problems, so 40/40 shows that known cases work. It does not predict the score on new wording.
+- The model did not finish every task alone. In 14 of 40, code handed over to the rule planner. Two of those were timeouts while the laptop slept, which also makes the p95 of that run meaningless.
+- Before the last round of fixes, the same model passed 37 of 40 intents and 8 of 9 multi-turn chats.
 
 Raw results are in [`evals/results`](evals/results).
 
-**One failure, and what changed.** For "get me a light jain lunch", a small model came back with no dish, although one existed. The prompt already told it to search again with fewer filters, and that was not enough. Now code decides: if the model's searches all come back empty, the rule planner searches again with only the limits the user stated. "Not available" is never the model's word alone.
+**What failed, and what changed**
+
+| Failure with the model | Now in code |
+|---|---|
+| "I added Idli Sambar", when the server had refused the call | The rule planner finishes the job, or the reply is the server's reason |
+| Asked for chicken biryani, got a kathi roll, no explanation | Code searches for the user's own words and says when there is no match |
+| Egg fried rice for a user allergic to egg: other rice was offered, with no reason | Code adds "Egg Fried Rice contains egg, so I left it out" |
+| "Get me a light jain lunch" found nothing, though a match exists | An empty search by the model is checked again with only the user's limits |
+
+The prompt already covered the last two, and the model still missed them. Checking in code is what fixed them.
 
 ## Features
 

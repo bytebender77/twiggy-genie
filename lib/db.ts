@@ -12,7 +12,9 @@ export interface Db {
 
 export async function connectPostgres(connectionString: string): Promise<Db> {
   const { Pool } = await import('pg');
-  const pool = new Pool({ connectionString, max: 5, idleTimeoutMillis: 10_000 });
+  // Hosted Postgres URLs say sslmode=require. pg already checks the certificate for it; naming that mode avoids its warning.
+  const url = connectionString.replace('sslmode=require', 'sslmode=verify-full');
+  const pool = new Pool({ connectionString: url, max: 5, idleTimeoutMillis: 10_000 });
   pool.on('error', (err) => console.error('idle postgres client error', err.message));
   return {
     query: async (sql, params) => (await pool.query(sql, params)).rows,
